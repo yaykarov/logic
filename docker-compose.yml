@@ -1,3 +1,15 @@
+# services:
+#   search_game_handler:
+#     container_name: s_g_h
+#     restart: always
+#     build:
+#       context: ./
+#       dockerfile: ./Dockerfile
+#     command: python app/main.py
+#     depends_on:
+#       - db
+#       - redis
+
 services:
   search_game_handler:
     container_name: s_g_h
@@ -5,10 +17,13 @@ services:
     build:
       context: ./
       dockerfile: ./Dockerfile
-    command: python app/main.py
+    volumes:
+      - ./app:/app   # <--- монтируем локальную папку app в контейнер
+    command: python main.py
     depends_on:
       - db
       - redis
+
 #      - kafka
     environment:
       REDIS_HOST: redis
